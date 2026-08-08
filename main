@@ -1,0 +1,51 @@
+import os
+import glob
+import pandas as pd
+
+files = sorted(
+  glob.glob("*.TXT"),
+  key=os.path.getmtime
+)
+
+if not files:
+  raise FileNotFoundError("No txt file is found")
+
+print("Files found:")
+
+for file in files:
+  print(file)
+
+rows = list("ABCDEFGH")
+cols = range(1, 13)
+
+wells = []
+
+for row in rows:
+  for col in cols:
+    wells.append(f"{row}{col}")
+
+result = pd.DataFrame({"Well": wells})
+
+for file in files:
+
+    df = pd.read_csv(
+        file,
+        sep=r"\s+",
+        header=None,
+        engine="python"
+    )
+
+    if df.shape != (8, 12):
+        raise ValueError(
+            f"{file} has size {df.shape}, expected to be (8, 12)"
+        )
+
+    result[os.path.splitext(file)[0]] = df.values.flatten()
+
+output = "Experiment.xlsx"
+
+result.to_excel(output, index=False)
+
+print("Finished!")
+print(f"Files Analyzed: {len(files)}")
+print(f"File saved at:\n{os.path.abspath(output)}")
