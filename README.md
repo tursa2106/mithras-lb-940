@@ -1,6 +1,8 @@
 Python script for processing and analyzing data from the MITHRAS LB 940 Multimode Microplate Reader. Designed for measurements performed on 96-well plates.
 
-The plate reader exports measurement results as .TXT files, with each file containing an 8 × 12 matrix corresponding to the 96 wells of the plate.
+The plate reader exports measurement results as .txt files, with each file containing an 8 × 12 matrix corresponding to the 96 wells of the plate.
+
+Download .EXE file in releases and place into the folder with .TXT files.
 
 The script converts these raw text files into a structured Excel spreadsheet, making the data easier to analyze, visualize, and use for further statistical processing. This tool is intended to simplify the processing of large numbers of measurements from 96-well plate experiments. Instead of manually copying data from multiple .TXT files into Excel, the script automatically combines the measurements into a structured dataset
 
